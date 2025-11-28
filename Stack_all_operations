@@ -1,0 +1,86 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+int top=-1, size=5,stack[50]; 
+int isFull(){
+    if(top== size-1) return 1;
+    else return 0;
+}
+
+int isEmpty(){
+    if(top==-1) return 1;
+    else return 0;
+}
+void push(){                // insert the element in the array.
+    printf("Enter the value you want to insert:");
+    int x;
+    scanf("%d",&x);
+    if(top==size-1) printf("Stack Overflow!!");
+    else {
+        top++;
+        stack[top]= x;
+    }
+}
+
+void pop(){                 // deletes the current top element and alse shows the deleted element.
+    int item;
+    if(top==-1) printf("Stack underflow!!");
+    else{
+        item= stack[top];
+        top--;
+        printf("The deleted element is %d",item);
+    }
+}
+void peek(){                // Returns the top element. 
+    if (top==-1) printf("Stack is empty.");
+    else printf("%d",stack[top]);
+
+}
+void display(){         //display() always prints entire size, not actual used elements
+    for(int i=0; i<=top;i++){
+        printf("%d   ", stack[i]);
+    }
+}
+
+
+int main(){
+    
+    printf("Enter the no of elements you want to enter :");
+    scanf("%d", &size);
+    for(int i=0;i<size;i++){
+        printf("enter element at index no %d : ",i);
+        scanf("%d", & stack[i]);
+    }
+    
+    top = size - 1;    //Without this, push/pop/peek will behave incorrectly.
+    
+    int choice;
+    
+    while(1){
+        printf("\n Press 1 to insert \n Press 2 to pop \n Press 3 to peek \n Press 4 to display \n Press 5 to check whether the stack is full \n Press 6 to check whether the stack is empty ");
+        printf("Enter your choice :");
+        scanf("%d", & choice);
+       
+        switch (choice)
+        {
+        case 1: push(); break;
+        case 2: pop(); break;
+        case 3: peek(); break;
+        case 4: display(); break;
+        case 5: {
+                int a=isFull();
+                if(a==1) printf(" Stack is full.");
+                else printf("Stack is not full");
+                break;
+            }
+        case 6: {
+                int a= isEmpty();
+                if(a==1) printf(" Stack is empty.");
+                else printf("Stack is not empty");
+                break;
+        }
+        default:
+            printf("Invalid choice!");
+        }
+    }
+}
